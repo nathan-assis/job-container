@@ -1,0 +1,66 @@
+package com.nathanassis.jobcontainer.models;
+
+import com.nathanassis.jobcontainer.models.enums.LevelEnum;
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = Job.TABLE_NAME)
+public class Job {
+    public final static String TABLE_NAME = "jobs";
+
+    @Id
+    @Column(name = "id", unique = true, nullable = false)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(name = "title", nullable = false, unique = false, updatable = false, length = 100)
+    private String title;
+
+    @Column(name = "description", nullable = false, unique = false, updatable = false)
+    private String description;
+
+    @Column(name = "source", nullable = false, unique = false, updatable = false)
+    private String source;
+
+    @Column(name = "url", nullable = false, unique = false, updatable = false)
+    private String url;
+
+    @Enumerated(EnumType.ORDINAL)
+    @Column(name = "level", nullable = false, unique = false, updatable = false)
+    private LevelEnum level;
+
+    public Job() {
+    }
+
+    public Job(String title, String description, String source, String url, LevelEnum level) {
+        this.title = title;
+        this.description = description;
+        this.source = source;
+        this.url = url;
+        this.level = level;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public String getSource() {
+        return source;
+    }
+
+    public String getUrl() {
+        return url;
+    }
+
+    public LevelEnum getLevel() {
+        return level;
+    }
+}
