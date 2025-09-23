@@ -1,7 +1,11 @@
 package com.nathanassis.jobcontainer.models;
 
 import com.nathanassis.jobcontainer.models.enums.LevelEnum;
+import com.nathanassis.jobcontainer.models.enums.SourceEnum;
 import jakarta.persistence.*;
+import org.hibernate.annotations.CreationTimestamp;
+
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = Job.TABLE_NAME)
@@ -19,20 +23,25 @@ public class Job {
     @Column(name = "description", nullable = false, unique = false, updatable = false)
     private String description;
 
-    @Column(name = "source", nullable = false, unique = false, updatable = false)
-    private String source;
-
     @Column(name = "url", nullable = false, unique = false, updatable = false)
     private String url;
+
+    @Enumerated(EnumType.ORDINAL)
+    @Column(name = "source", nullable = false, unique = false, updatable = false)
+    private SourceEnum source;
 
     @Enumerated(EnumType.ORDINAL)
     @Column(name = "level", nullable = false, unique = false, updatable = false)
     private LevelEnum level;
 
+    @CreationTimestamp
+    @Column(name = "created_at", nullable = false, unique = false, updatable = false)
+    private LocalDateTime createdAt;
+
     public Job() {
     }
 
-    public Job(String title, String description, String source, String url, LevelEnum level) {
+    public Job(String title, String description, SourceEnum source, String url, LevelEnum level) {
         this.title = title;
         this.description = description;
         this.source = source;
@@ -52,7 +61,7 @@ public class Job {
         return description;
     }
 
-    public String getSource() {
+    public SourceEnum getSource() {
         return source;
     }
 
@@ -62,5 +71,9 @@ public class Job {
 
     public LevelEnum getLevel() {
         return level;
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
     }
 }
