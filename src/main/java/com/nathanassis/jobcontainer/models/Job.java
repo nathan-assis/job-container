@@ -1,6 +1,7 @@
 package com.nathanassis.jobcontainer.models;
 
 import com.nathanassis.jobcontainer.models.enums.LevelEnum;
+import com.nathanassis.jobcontainer.models.enums.SourceEnum;
 import jakarta.persistence.*;
 
 @Entity
@@ -19,11 +20,12 @@ public class Job {
     @Column(name = "description", nullable = false, unique = false, updatable = false)
     private String description;
 
-    @Column(name = "source", nullable = false, unique = false, updatable = false)
-    private String source;
-
     @Column(name = "url", nullable = false, unique = false, updatable = false)
     private String url;
+
+    @Enumerated(EnumType.ORDINAL)
+    @Column(name = "source", nullable = false, unique = false, updatable = false)
+    private SourceEnum source;
 
     @Enumerated(EnumType.ORDINAL)
     @Column(name = "level", nullable = false, unique = false, updatable = false)
@@ -32,7 +34,7 @@ public class Job {
     public Job() {
     }
 
-    public Job(String title, String description, String source, String url, LevelEnum level) {
+    public Job(String title, String description, SourceEnum source, String url, LevelEnum level) {
         this.title = title;
         this.description = description;
         this.source = source;
@@ -52,7 +54,7 @@ public class Job {
         return description;
     }
 
-    public String getSource() {
+    public SourceEnum getSource() {
         return source;
     }
 
