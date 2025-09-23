@@ -2,8 +2,10 @@ package com.nathanassis.jobcontainer.specifications;
 
 import com.nathanassis.jobcontainer.models.Job;
 import com.nathanassis.jobcontainer.models.enums.LevelEnum;
+import com.nathanassis.jobcontainer.models.enums.SourceEnum;
 import org.springframework.data.jpa.domain.Specification;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 public class JobSpecification {
@@ -23,7 +25,17 @@ public class JobSpecification {
             if (sources == null || sources.isEmpty()) {
                 return builder.conjunction();
             }
-            return root.get("source").in(sources);
+            return root.get("source").in(
+                    sources.stream().map(i -> SourceEnum.values()[i]).toList()
+            );
         };
     }
+
+    public static Specification<Job> createdWithinLastMinutes(Integer minutes) {
+        return (root, query, builder) -> {
+            LocalDateTime timeLimit = LocalDateTime.now().minusMinutes(minutes);
+            return builder.greaterThan(root.get("createdAt"), timeLimit);
+        };
+    }
+
 }

@@ -22,6 +22,7 @@ public class JobService {
     ) {
         return jobRepository.findAll(JobSpecification.hasLevels(levels)
                 .and(JobSpecification.hasSources(sources))
+                .and(JobSpecification.createdWithinLastMinutes(minutes))
         );
     }
 
