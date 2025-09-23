@@ -3,6 +3,9 @@ package com.nathanassis.jobcontainer.models;
 import com.nathanassis.jobcontainer.models.enums.LevelEnum;
 import com.nathanassis.jobcontainer.models.enums.SourceEnum;
 import jakarta.persistence.*;
+import org.hibernate.annotations.CreationTimestamp;
+
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = Job.TABLE_NAME)
@@ -30,6 +33,10 @@ public class Job {
     @Enumerated(EnumType.ORDINAL)
     @Column(name = "level", nullable = false, unique = false, updatable = false)
     private LevelEnum level;
+
+    @CreationTimestamp
+    @Column(name = "created_at", nullable = false, unique = false, updatable = false)
+    private LocalDateTime createdAt;
 
     public Job() {
     }
@@ -64,5 +71,9 @@ public class Job {
 
     public LevelEnum getLevel() {
         return level;
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
     }
 }

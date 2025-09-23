@@ -5,6 +5,7 @@ import com.nathanassis.jobcontainer.models.enums.LevelEnum;
 import com.nathanassis.jobcontainer.models.enums.SourceEnum;
 import org.springframework.data.jpa.domain.Specification;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 public class JobSpecification {
@@ -29,4 +30,12 @@ public class JobSpecification {
             );
         };
     }
+
+    public static Specification<Job> createdWithinLastMinutes(Integer minutes) {
+        return (root, query, builder) -> {
+            LocalDateTime timeLimit = LocalDateTime.now().minusMinutes(minutes);
+            return builder.greaterThan(root.get("createdAt"), timeLimit);
+        };
+    }
+
 }
