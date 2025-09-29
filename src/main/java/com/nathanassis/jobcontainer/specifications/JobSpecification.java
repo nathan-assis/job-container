@@ -33,7 +33,7 @@ public class JobSpecification {
 
     public static Specification<Job> createdWithinLastMinutes(Integer minutes) {
         return (root, query, builder) -> {
-            if (minutes == null) {
+            if (minutes == null || minutes < 0) {
                 return builder.conjunction();
             }
             LocalDateTime timeLimit = LocalDateTime.now().minusMinutes(minutes);
