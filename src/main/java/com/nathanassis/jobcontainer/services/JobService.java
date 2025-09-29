@@ -27,6 +27,9 @@ public class JobService {
     }
 
     public Job getById(Long id) {
+        if (id == null || id < 1) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid id");
+        }
         return jobRepository.findById(id).orElseThrow(
                 () -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Job not found")
         );
